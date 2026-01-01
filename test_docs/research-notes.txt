@@ -1,0 +1,40 @@
+Research Notes - Machine Learning Papers
+
+RLHF (Reinforcement Learning from Human Feedback)
+
+The paper "Training language models to follow instructions with human feedback" by Ouyang et al.
+introduced the InstructGPT methodology. Key findings:
+
+1. Human feedback significantly improves model behavior compared to purely supervised approaches
+2. The reward model can capture nuanced human preferences
+3. PPO (Proximal Policy Optimization) works well for fine-tuning language models
+4. Labeler agreement is a useful metric for evaluating preference data quality
+
+Constitutional AI
+
+Bai et al. proposed Constitutional AI as an extension to RLHF that uses a set of principles
+(a "constitution") to guide the model's behavior. The approach includes:
+
+- Using the model itself to critique and revise its outputs based on principles
+- Replacing human feedback with AI-generated feedback for some training stages
+- Reduced reliance on human labelers while maintaining alignment
+
+Key insight: Having explicit principles makes the training process more transparent and controllable.
+
+Attention Mechanisms
+
+The attention mechanism is fundamental to modern neural networks. The original transformer paper
+showed that self-attention alone (without recurrence) can achieve state-of-the-art performance
+on sequence tasks.
+
+Important variations:
+- Multi-head attention allows parallel attention computations
+- Sparse attention reduces computational complexity for long sequences
+- Flash attention improves memory efficiency through chunking
+
+Future Research Directions
+
+1. Scaling laws and their implications for model development
+2. Efficient architectures for inference (mixture of experts, distillation)
+3. Multimodal learning and cross-modal attention
+4. Reasoning capabilities and chain-of-thought prompting

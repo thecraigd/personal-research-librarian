@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prl"
+version = "1.0.0"
+description = "Personal Research Librarian - A CLI for querying your personal document collection"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "PRL Team" }
+]
+dependencies = [
+    # Core
+    "typer>=0.9.0",
+    "pydantic>=2.0",
+    "toml>=0.10",
+    "rich>=13.0",
+
+    # Document Processing
+    "pymupdf>=1.23",
+    "markdown>=3.5",
+    "beautifulsoup4>=4.12",
+    "python-frontmatter>=1.0",
+
+    # ML/Embeddings
+    "sentence-transformers>=2.2",
+    "torch>=2.0",
+
+    # Vector Storage
+    "lancedb>=0.3",
+    "pyarrow>=14.0",
+    "pandas>=2.0",
+
+    # LLM
+    "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+prl = "prl.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prl"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
